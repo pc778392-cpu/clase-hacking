@@ -1,0 +1,84 @@
+Cómo subir un repositorio local a GitHub - Paso a paso
+
+1. Entrar a la carpeta de tu proyecto
+   cd /ruta/a/tu/proyecto
+
+
+2. Inicializar el repositorio git (solo la primera vez)
+   git init
+
+
+3. Agregar todos los archivos al área de preparación (staging)
+   Opción recomendada (la más común):
+   git add .
+
+   Otras formas válidas:
+   git add .               → agrega todo en la carpeta actual
+   git add --all           → agrega TODO (incluyendo archivos borrados)
+   git add nombre-archivo  → solo un archivo específico
+   git add carpeta/        → solo una carpeta específica
+
+
+4. Hacer el primer commit
+   git commit -m "primer commit"
+   (o puedes poner el mensaje que quieras, ejemplo: "Initial commit" o "Proyecto inicial")
+
+
+5. Cambiar el nombre de la rama principal a "main"
+   (GitHub ya usa "main" por defecto)
+   git branch -M main
+
+
+6. Conectar tu repositorio local con el repositorio remoto en GitHub
+   git remote add origin https://github.com/TU-USUARIO/NOMBRE-DEL-REPOSITORIO.git
+
+   Nota: Cambia TU-USUARIO y NOMBRE-DEL-REPOSITORIO por los tuyos
+
+
+7. Subir los cambios a GitHub (la primera vez)
+   git push -u origin main
+
+
+
+IMPORTANTE - Autenticación en 2025-2026
+GitHub ya NO acepta contraseñas normales desde agosto 2021.
+
+Si te pide usuario y contraseña y te sale este error:
+
+   remote: Invalid username or password.
+   remote: Support for password authentication was removed...
+
+Entonces DEBES usar un **Personal Access Token** en lugar de tu contraseña.
+
+Cómo crear un token (solo lo haces una vez):
+
+1. Ve a esta página → https://github.com/settings/tokens
+2. Haz clic en "Generate new token" → "Generate new token (classic)"
+3. Dale un nombre descriptivo (ej: "Nuevo-Token")
+4. Marca el permiso:  ✅ repo  (todo el bloque)
+5. Genera el token y COPIARLO INMEDIATAMENTE (no lo volverás a ver)
+6. Guárdalo en un lugar seguro
+
+Cuando hagas git push y te pida:
+   Username: tu-nombre-de-usuario-de-github
+   Password: pega aquí el token (no se ve mientras escribes)
+
+Después de la primera vez con el token, normalmente ya no te lo pide más (queda guardado en tu credencial manager).
+
+Comandos completos en orden (copia y pega uno por uno):
+
+git init
+git add .
+git commit -m "primer commit"
+git branch -M main
+git remote add origin https://github.com/TU-USUARIO/NOMBRE-REPO.git
+git push -u origin main
+
+¡Listo!
+
+
+
+DISEÑAR README;
+
+https://www.aluracursos.com/blog/como-escribir-un-readme-increible-en-tu-github
+https://docs-github-com.translate.goog/es/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax?_x_tr_sl=en&_x_tr_tl=es&_x_tr_hl=es&_x_tr_pto=tc
